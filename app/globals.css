@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Paleta — método @jorgedaweb (proporção áurea), conta documentada no README.
+ *   principal champanhe #C6AB9A (H 23,2° S 22,2% V 77,6%)
+ *   destaque = matiz −137,5° (245,7°), brilho 95%  -> #C2BCF2 (pervinca)
+ *   claro    = saturação 61,8%, brilho 81%         -> #CF804F (cobre)
+ *   escuro   = brilho × 0,382 (29,6%)               -> #4C413B (umbra)
+ *   marinho real da marca #222A51.
+ * v3: mesma espinha, uso contido — marinho e papel como campos,
+ * cobre só na ação, pervinca quase some.
+ */
+@theme inline {
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+
+  --color-marinho: #222a51;
+  --color-noite: #10142b;
+  --color-champanhe: #c6ab9a;
+  --color-champanhe-claro: #e3d2c4;
+  --color-pervinca: #c2bcf2;
+  --color-cobre: #cf804f;
+  --color-cobre-profundo: #9c5a30;
+  --color-umbra: #4c413b;
+  --color-papel: #f7f5f0;
+  --color-tinta: #1b2142;
+}
+
+:root {
+  --marinho: #222a51;
+  --noite: #10142b;
+  --champanhe: #c6ab9a;
+  --cobre: #cf804f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--noite);
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: #f2f3f8;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--cobre);
+  color: var(--noite);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobre);
+  outline-offset: 3px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-mono2 {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Único movimento decorativo da página: o feixe sobre o arco do hero. */
+@keyframes scan-beam {
+  0% {
+    transform: translateY(-46%);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(46%);
+    opacity: 1;
+  }
+  66%,
+  100% {
+    transform: translateY(46%);
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  animation: scan-beam 7s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
